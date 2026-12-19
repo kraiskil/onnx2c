@@ -102,7 +102,7 @@ void GRU::print_gru_kernel(std::ostream& dst, bool forward) const
 	int dir;   // direction index into tensors that separate forward and backward (W,B,Y,...)
 	int f_act; // indexes for the activation functions in activations[]
 	int g_act;
-	std::string di;  // sequence index expression: input index for this direction
+	std::string di;     // sequence index expression: input index for this direction
 	std::string X_sbi;  // input data, indexed with s(equence), b(atch), i(input)
 	std::string Yh_dbh; // Y_h, indexed with direction, batch, hidden
 	std::string Yh_dbk; // Same, but use k for indexing hidden size (used in inner matmul loops)
@@ -383,8 +383,7 @@ void GRU::resolve(void)
 	const Tensor* R = get_R();
 	if (W->rank() != 3 || R->rank() != 3)
 		ERROR("GRU: W and R must be 3-dimensional tensors");
-	if (static_cast<int>(W->data_dim[0]) != num_directions
-	    || static_cast<int>(R->data_dim[0]) != num_directions)
+	if (static_cast<int>(W->data_dim[0]) != num_directions || static_cast<int>(R->data_dim[0]) != num_directions)
 		ERROR("GRU: W and R must have the same number of directions");
 	if (direction == "bidirectional" && num_directions != 2)
 		ERROR("GRU: direction is bidirectional, but weights are not");
@@ -401,16 +400,15 @@ void GRU::resolve(void)
 
 	const Tensor* B = get_B();
 	if (B) {
-		if (B->rank() != 2 || static_cast<int>(B->data_dim[1]) != 6 * hidden_size
-		    || static_cast<int>(B->data_dim[0]) != num_directions)
+		if (B->rank() != 2 || static_cast<int>(B->data_dim[1]) != 6 * hidden_size || static_cast<int>(B->data_dim[0]) != num_directions)
 			ERROR("GRU: B must have shape [num_directions, 6*hidden_size]");
 	}
 
 	const Tensor* initial_h = get_initial_h();
 	if (initial_h) {
 		std::vector<int> expected = layout == 0
-			? std::vector<int>({num_directions, batch_size, hidden_size})
-			: std::vector<int>({batch_size, num_directions, hidden_size});
+		                                ? std::vector<int>({num_directions, batch_size, hidden_size})
+		                                : std::vector<int>({batch_size, num_directions, hidden_size});
 		if (initial_h->data_dim != expected)
 			ERROR("GRU: initial_h has a bad shape");
 	}

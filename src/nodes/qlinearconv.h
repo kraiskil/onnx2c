@@ -14,8 +14,8 @@ class QLinearConv : public SpatialFilter {
 		op_name = "QLinearConv";
 	}
 
-	const Tensor* get_X(void) const override { return get_input_tensor(0); }
-	const Tensor* get_W(void) const override { return get_input_tensor(3); }
+	const Tensor* get_X(void) const { return get_input_tensor(0); }
+	const Tensor* get_W(void) const { return get_input_tensor(3); }
 
 	void print_output_cell_init(std::ostream& dst, const std::string& y_idx) const override
 	{
