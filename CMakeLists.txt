@@ -33,17 +33,21 @@ add_library(onnx2c_lib STATIC
 	src/tensor.cc
 	src/util.cc
 	src/optimization_passes/fold_casts.cpp
+	src/optimization_passes/im2col.cpp
 	src/optimization_passes/tensor_lifetime.cpp
 	src/optimization_passes/tensor_arena_planner.cpp
 	src/optimization_passes/unionize_tensors.cpp
 	${CMAKE_CURRENT_BINARY_DIR}/onnx.pb.cc
+	src/nodes/abstractmatmul.cc
 	src/nodes/cast.cc
 	src/nodes/constantofshape.cc
 	src/nodes/convtranspose.cc
 	src/nodes/expand.cc
 	src/nodes/gru.cc
+	src/nodes/im2col.cc
 	src/nodes/instancenorm.cc
 	src/nodes/lstm.cc
+	src/nodes/matmul.cc
 	src/nodes/pad.cc
 	src/nodes/reduce.cc
 	src/nodes/scatternd.cc

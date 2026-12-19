@@ -20,6 +20,7 @@ struct onnx2c_opts {
 	bool opt_memory_schedule = false;
 	bool opt_fold_casts = true;
 	int output_precision = 20;
+	bool opt_im2col = false;
 /*
  * logging levels are
  * cmd line     aixlog     Use
